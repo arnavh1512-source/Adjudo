@@ -65,8 +65,8 @@
 .pc-big { display: grid; gap: .6cqw; }
 .pc-big > span { font: 500 max(28px, 7.4cqw)/1 var(--font-display); letter-spacing: -0.035em; }
 .pc-big small { font-size: max(13px, 2cqw); color: #5c5c58; }
-.pc-lines { margin: 0; padding: 0; list-style: none; display: grid; }
-.pc-lines li { display: grid; grid-template-columns: max(54px, 11cqw) 1fr auto; gap: 1.6cqw; align-items: baseline; padding: 1.5cqw 0; border-top: 1px solid #e4e4e0; }
+.pc-lines { display: grid; }
+.pc-lines > div { display: grid; grid-template-columns: max(54px, 11cqw) 1fr auto; gap: 1.6cqw; align-items: baseline; padding: 1.5cqw 0; border-top: 1px solid #e4e4e0; }
 .pc-lines i { font: 500 max(13px, 1.9cqw)/1.2 var(--font-mono); font-style: normal; color: #a30d58; }
 .pc-lines em { font-style: normal; font-weight: 500; }
 .pc-sign { padding: 2.6cqw 3cqw; display: grid; gap: 1cqw; align-content: start; }
@@ -97,7 +97,7 @@
 .pc-cop .r span:first-child { color: #5c5c58; }
 .pc-cop .go { margin-top: 1cqw; background: #d0106f; color: #fff; text-align: center; padding: 1.6cqw 1cqw; font-weight: 500; }
 @media (max-width: 639px) {
-  .pc-lines li:nth-child(3) { display: none; }
+  .pc-lines > div:nth-child(3) { display: none; }
   .pc-big small { display: none; }
   .pc-sum div:nth-child(2) { display: none; }
   .pc-audit .h:nth-of-type(3) { display: none; }
@@ -160,9 +160,19 @@
 @media (min-width: 640px) and (max-width: 1279px) { #steps, #proof { --h: 2 !important; } }
 @media (max-width: 767px) { #accuracy .grid[data-moment] { row-gap: var(--s-6); } }
 @media (max-width: 1023px) { #accuracy .t-label, #accuracy .rows, #copilot .t-lead + p { display: none; } }
-@media (min-width: 1024px) and (max-width: 1279px) { #pricing .faq__item--more { display: none; } }
 @media (max-width: 1279px) { #pricing .faq > .faq__item { padding-block: var(--s-4); } #stack .rows > li { padding-block: var(--s-3); grid-template-columns: minmax(0, 1fr); } }
-@media (min-width: 640px) and (max-width: 1279px) { #steps .panel, #proof .panel { --p-h: 340px; } }
+@media (min-width: 640px) and (max-width: 1279px) {
+  #steps .panel { --p-h: 380px; } #proof .panel { --p-h: 420px; }
+  #stack .rows__value { grid-column: 1; grid-row: 2; text-align: left; white-space: normal; }
+  .cl-row[aria-selected="true"], .cl-row:hover { background: transparent; }
+  .cl-row[aria-selected="true"] .cl-row__name { color: var(--u-accent-text); }
+  .cl__sum { background: transparent; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #proof .panel { --p-h: 480px; } #steps .panel { --p-h: 400px; }
+  #pricing .faq > .faq__item { padding-block: var(--s-6); }
+  .closing__links { gap: var(--s-5); } .close__word { margin-bottom: 0; }
+}
 /* ---- steps: three small pictures, one height; a checked line stays readable */
 #steps .ui-check.is-done .ui-check__label { color: var(--u-ink); }
 #steps .ui-check.is-done .ui-check__label::after { display: none; }
@@ -265,11 +275,11 @@
           <div class="ly-piece pc-claim" style="left: 12%; top: 12%; width: 70%">
             <div class="pc-top"><b>Claim 100247</b><span>Sample hospital, Pune</span></div>
             <div class="pc-big"><span>₹1,12,700</span><small>approved of ₹1,48,800 billed</small></div>
-            <ul class="pc-lines">
-              <li><i>§3.2(a)</i><span>Room-rent cap</span><em>−₹24,000</em></li>
-              <li><i>§4.1</i><span>Consumables</span><em>−₹7,100</em></li>
-              <li><i>§2.4</i><span>Co-payment</span><em>−₹5,000</em></li>
-            </ul>
+            <div class="pc-lines">
+              <div><i>§3.2(a)</i><span>Room-rent cap</span><em>−₹24,000</em></div>
+              <div><i>§4.1</i><span>Consumables</span><em>−₹7,100</em></div>
+              <div><i>§2.4</i><span>Co-payment</span><em>−₹5,000</em></div>
+            </div>
           </div>
           <div class="ly-piece pc-sign" style="left: 56%; top: 66%; width: 38%">
             <b>Signed</b><span>HMAC-SHA256</span><span>814e…a26f</span>
@@ -548,7 +558,7 @@
       <div class="grid grid--top">
         <div class="span-5 stack-5">
           <h2 id="pricing-h">Priced per claim, not per seat</h2>
-          <p class="t-lead">Every engagement starts with a paid pilot of 30 to 60 days on one line of business.</p>
+          <p class="t-lead">Every engagement starts with a paid pilot of 30 to 60 days: one line of business, shadow mode for the first 1 to 2 weeks, then assist or auto.</p>
           <p><a class="link" href="/pricing">See pricing</a></p>
         </div>
         <div class="span-6 start-7">
@@ -556,7 +566,6 @@
             <div class="faq__item"><h3>Which standards does the claims engine meet?</h3><p>IRDAI audit-grade, with an append-only ledger kept 8 years. DPDP Act aligned, with India data residency. NABH-aware. ISO 27001 is in progress for 2027.</p></div>
             <div class="faq__item"><h3>Can we run adjudoai inside our own network?</h3><p>Yes. Use a single-tenant VPC, or air-gap it on one GPU appliance.</p></div>
             <div class="faq__item"><h3>What happens when adjudoai is unsure of a claim?</h3><p>Each decision carries a confidence score. Below your threshold, a reviewer gets the claim with its reasoning and cited clauses loaded.</p></div>
-            <div class="faq__item faq__item--more"><h3>What does a paid pilot cover?</h3><p>One line of business: pre-auth, final bill or reimbursement. Shadow mode runs for the first 1 to 2 weeks, then assist or auto mode.</p></div>
             <div class="faq__item"><h3>Do you train on our claims?</h3><p>No, not by default. A custom fine-tune is opt-in and runs in your tenant, and the weights are yours.</p></div>
           </div>
         </div>
@@ -565,11 +574,11 @@
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer class="footer closing g2m" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Put adjudoai behind your claims</h2><p class="t-lead">Paid pilots are open to a small cohort. Or <a class="link" href="mailto:hello@adjudoai.com?subject=Sample%20claim">send a sample claim</a> first.</p></div>
+        <div><h2 id="close-h">Put adjudoai behind your claims</h2><p class="t-lead">Paid pilots are open to a small cohort.</p><p><a class="link" href="mailto:hello@adjudoai.com?subject=Sample%20claim">Send a sample claim</a></p></div>
         <a class="btn btn--primary" href="/contact#waitlist">Join the waitlist<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">adjudoai</p>
