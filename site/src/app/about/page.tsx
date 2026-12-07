@@ -5,7 +5,8 @@ import { PageHero } from '@/components/PageHero';
 import { founders, offices, principles, site } from '@/content/site';
 
 export const metadata: Metadata = {
-  title: 'About',
+  alternates: { canonical: '/about' },
+  title: { absolute: 'About AdjudoAI · Building the system of record for claims' },
   description: 'AdjudoAI is building the system of record for how insurance claims get decided, for India’s insurers, TPAs and hospital networks.',
 };
 

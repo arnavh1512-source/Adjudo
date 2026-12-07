@@ -8,7 +8,8 @@ import { Questions } from '@/components/home/Questions';
 import { site } from '@/content/site';
 
 export const metadata: Metadata = {
-  title: { absolute: 'AdjudoAI · Audit-grade AI claims adjudication for India’s TPAs and insurers' },
+  alternates: { canonical: '/' },
+  title: { absolute: 'AdjudoAI · AI claims adjudication for Indian insurers' },
   description: 'AdjudoAI applies the policy to the hospital bill, cites every clause and signs every decision, for India’s insurers, TPAs and hospitals.',
 };
 

@@ -1,0 +1,18 @@
+# AdjudoAI
+
+> AdjudoAI is an audit-grade AI claims adjudication engine for India's health insurers, TPAs and hospital networks. It applies the policy to the hospital bill line by line, cites the policy clause behind every deduction, and writes every decision to an HMAC-signed, hash-chained audit trail kept for 8 years. Offices in Pune (engineering HQ) and Ahmedabad (ML research).
+
+Key facts: 98.94% decision accuracy measured on 3,234 real claims; 8x reviewer throughput; 100% of decisions cited and signed; IRDAI audit-grade, DPDP Act aligned, NABH-aware, ISO 27001 in progress (certification expected 2027). Priced per claim, not per seat; every engagement starts with a paid pilot of 30 to 60 days.
+
+## Pages
+
+- [Home](https://www.adjudoai.com/): what AdjudoAI does and where it sits between hospital, TPA and insurer
+- [Healthcare workflows](https://www.adjudoai.com/healthcare): pre-authorization, cashless final bill, reimbursement, the Copilot and an ROI calculator
+- [For insurers](https://www.adjudoai.com/solutions/payers)
+- [For TPAs](https://www.adjudoai.com/solutions/tpas)
+- [For hospital networks](https://www.adjudoai.com/solutions/hospitals)
+- [Pricing](https://www.adjudoai.com/pricing): Pilot, Growth and Enterprise plans
+- [Security and compliance](https://www.adjudoai.com/security)
+- [About](https://www.adjudoai.com/about)
+- [Careers](https://www.adjudoai.com/careers)
+- [Contact](https://www.adjudoai.com/contact): hello@adjudoai.com, security@adjudoai.com

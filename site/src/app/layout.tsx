@@ -13,9 +13,28 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: 'AdjudoAI · Audit-grade AI claims adjudication for India', template: '%s · AdjudoAI' },
   description: site.description,
-  openGraph: { siteName: 'AdjudoAI', type: 'website', title: 'AdjudoAI · Every claim decision, cited and signed', description: site.description, url: site.url },
-  twitter: { card: 'summary_large_image', title: 'AdjudoAI · Every claim decision, cited and signed', description: site.description },
+  openGraph: { siteName: 'AdjudoAI', type: 'website', locale: 'en_IN', title: 'AdjudoAI · Every claim decision, cited and signed', description: site.description, url: '/', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'AdjudoAI: a claim decision with cited deductions, approved ₹1,12,700, signed' }] },
+  twitter: { card: 'summary_large_image', title: 'AdjudoAI · Every claim decision, cited and signed', description: site.description, images: ['/og.png'] },
   icons: { icon: '/icon.svg' },
+};
+
+// Organization structured data (schema.org), for search and AI-search engines.
+const ORG_JSONLD = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'AdjudoAI',
+  legalName: 'Adjudo AI',
+  url: site.url,
+  logo: `${site.url}/icon.svg`,
+  description: site.description,
+  email: site.email.hello,
+  sameAs: [site.linkedin],
+  address: [
+    { '@type': 'PostalAddress', addressLocality: 'Pune', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+    { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' },
+  ],
+  founder: [{ '@type': 'Person', name: 'Ashwin Vasani', jobTitle: 'Founder and CEO' }, { '@type': 'Person', name: 'Dr Mahesh Patel', jobTitle: 'Co-founder' }],
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: site.email.hello }, { '@type': 'ContactPoint', contactType: 'security', email: site.email.security }],
 };
 
 export const viewport: Viewport = { themeColor: '#f6f3f0' };
@@ -26,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossOrigin="" />
         <style dangerouslySetInnerHTML={{ __html: HALLMARK_STAMP }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>

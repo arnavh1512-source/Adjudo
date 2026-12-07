@@ -8,6 +8,7 @@ import { RoiCalculator } from '@/components/healthcare/RoiCalculator';
 import { site } from '@/content/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/healthcare' },
   title: 'Healthcare workflows',
   description: 'Pre-auth, cashless final bill and reimbursement, decided with a cited clause on every line and one signed audit trail, for India’s TPAs and insurers.',
 };

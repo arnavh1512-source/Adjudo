@@ -5,6 +5,7 @@ import { WaitlistForm } from '@/components/WaitlistForm';
 import { offices, site } from '@/content/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/contact' },
   title: 'Contact AdjudoAI',
   description: 'Sales, security reports and careers, from our offices in Pune and Ahmedabad.',
 };

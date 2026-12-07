@@ -7,6 +7,7 @@ import { Questions } from '@/components/home/Questions';
 import { site } from '@/content/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/pricing' },
   title: 'Pricing',
   description: 'Pilot, Growth and Enterprise plans for Indian insurers, TPAs and hospital networks. Pricing scales with volume and deployment, and every engagement starts with a paid pilot.',
 };

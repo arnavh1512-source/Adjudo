@@ -5,6 +5,7 @@ import { Rich } from '@/components/company/Rich';
 import { site } from '@/content/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/legal/privacy' },
   title: 'Privacy policy',
   description: 'How Adjudo collects, uses, stores and protects information, under IRDAI, DPDP and NABH-aware practice.',
 };

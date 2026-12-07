@@ -4,6 +4,7 @@ import { PageHero } from '@/components/PageHero';
 import { site } from '@/content/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/security' },
   title: 'Security and compliance',
   description: 'How AdjudoAI handles patient data: IRDAI, DPDP and NABH-aware controls, signed audit trails, encryption, sub-processors and the path to ISO 27001.',
 };

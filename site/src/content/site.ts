@@ -4,7 +4,8 @@
 export const site = {
   name: 'AdjudoAI',
   legalName: 'AdjudoAI',
-  url: 'https://www.adjudoai.com',
+  // Canonical origin. Set NEXT_PUBLIC_SITE_URL in Vercel to the live domain (e.g. https://www.adjudoai.com once it points here).
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.adjudoai.com',
   tagline: 'Every claim decision, cited and signed.',
   description:
     'Audit-grade AI claims adjudication for India’s insurers, TPAs and hospitals. A deterministic engine applies the policy to the bill, cites every clause and signs every decision.',
