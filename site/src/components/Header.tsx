@@ -41,13 +41,9 @@ export function Header() {
 
   return (
     <header ref={root} className="site-header">
-      <p className="banner">
-        <span>Paid pilots are open for a small cohort of payers, TPAs and hospital networks.</span>{' '}
-        <Link href="/pricing" className="banner__link">See pilot terms</Link>
-      </p>
       <div className="bar">
         <div className="container bar__row">
-          <Link href="/" className="wordmark" aria-label="AdjudoAI home">adjudoai</Link>
+          <Link href="/" className="wordmark" aria-label="adjudoai home"><span className="wordmark__mark" aria-hidden="true"><i /><i /><i /><i /></span>adjudoai</Link>
           <nav aria-label="Main" className="bar__nav">
             <ul>
               {mainNav.map((item) =>

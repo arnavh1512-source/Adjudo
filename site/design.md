@@ -20,3 +20,9 @@ Warm grey paper, a felt desk, cotton stationery lit from the left (shadows fall 
 
 ## Never
 Eyebrows or small labels above headings; tracked capitals; middle-dot strings; arrows glued to text; icon tiles above headings; three equal icon cards; a stats row of numbers not in research/CONTENT.md; invented customers, quotes, logos, numbers; em dashes; a newsletter close; pill buttons.
+
+## Current look (December 2026)
+The site now uses the homepage's look (public/v2, served at `/`): ground #f7f7f5, black type, one magenta
+accent #d0106f, Host Grotesk with JetBrains Mono, pill buttons, white hairline cards, warm peach and pink
+gradients. Inner pages get it from `src/styles/theme-v2.css`, loaded last, which re-points the older Coral
+tokens above. The homepage kit keeps only the files the page requests; check with a browser before adding any.

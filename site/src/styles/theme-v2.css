@@ -1,0 +1,84 @@
+/* The new adjudoai look, shared with the homepage (public/v2): near-white ground, black type, one magenta
+   accent, Host Grotesk with JetBrains Mono for figures, pill buttons, quiet white cards, warm peach and pink
+   gradients. Loaded last, so it re-points the older tokens every page is built on. */
+:root {
+  --color-paper: #f7f7f5; --color-paper-2: #efefec; --color-paper-3: #e6e6e2;
+  --color-ink: #0a0a0a; --color-ink-2: #2b2b29; --color-muted: #666662;
+  --color-rule: #e2e2de; --color-rule-2: #d0d0cb;
+  --color-accent: #d0106f; --color-accent-ink: #ffffff; --color-accent-2: #d0106f; --color-focus: #d0106f;
+  --color-cotton: #ffffff; --color-desk: #f7f7f5; --color-print: #0a0a0a;
+  --color-board: #0b0b0c; --color-board-type: #f7f7f5; --color-board-hover: #1d1d20; --color-paid: #d0106f;
+  --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
+  --font-outlier: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --display-weight: 500; --tracking-display: -0.035em;
+  --radius-card: 10px; --radius-input: 8px; --radius-stock: 10px;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / .05), 0 18px 40px -24px rgb(0 0 0 / .25);
+  --edge-stock: 0 0 0 1px var(--color-rule); --cast-stock: 0 1px 2px rgb(0 0 0 / .06);
+  --cast-stock-lift: 0 18px 40px -22px rgb(0 0 0 / .3); --cast-stock-hover: 0 14px 30px -14px rgb(208 16 111 / .45); --cast-stock-press: 0 2px 6px -2px rgb(0 0 0 / .2);
+  --tex-cotton: none; --tex-desk: none;
+  /* warm grounds, retuned to the homepage's peach and pink */
+  --sun-coral: #ff8f7e; --sun-amber: #ffc58f; --sun-cream: #ffeadb; --sun-rose: #f48bb4;
+  --ember: #d0106f; --ember-amber: #e8506a; --sun-glow: #ffd2bf; --ember-deep: #7a0a43;
+  --ring-warm: linear-gradient(135deg, #ff8f7e, #ffc58f 55%, #f48bb4);
+}
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .wordmark { font-weight: 500; letter-spacing: var(--tracking-display); }
+code, pre, .fig, kbd, samp { font-family: var(--font-outlier); }
+
+/* buttons: pills; the primary in magenta, the secondary white with a hairline */
+.btn { border-radius: 999px; text-shadow: none; font-weight: 500; }
+.btn--ink, .btn--ink:hover { background-image: none; text-shadow: none; }
+.btn--ink { background-color: var(--color-accent); color: #fff; box-shadow: 0 1px 2px rgb(208 16 111 / .25); }
+.btn--ink:hover { background-color: color-mix(in oklab, var(--color-accent) 86%, #000); box-shadow: var(--cast-stock-hover); }
+.btn--card, .btn--card:hover { background-image: none; text-shadow: none; }
+.btn--card { background-color: #fff; color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-rule-2); }
+.btn--card:hover { background-color: #fff; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-ink) 35%, transparent), 0 10px 24px -14px rgb(0 0 0 / .3); }
+.link:hover { text-decoration-color: var(--color-accent); }
+
+/* paper becomes clean white cards; the desk becomes the plain ground */
+.stock { background: #fff; background-image: none; color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-rule), 0 18px 40px -28px rgb(0 0 0 / .28); }
+.desk { background-color: var(--color-paper); background-image: none; }
+
+/* ---- header: the homepage's bar (logo with the four-dot mark, centred links, magenta pill) */
+.site-header { position: sticky; top: 0; }
+.bar { background: color-mix(in oklab, var(--color-paper) 90%, transparent); backdrop-filter: blur(12px) saturate(1.4); border-bottom: 1px solid var(--color-rule); }
+.bar__row { height: 72px; }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; font-size: 1.375rem; letter-spacing: -0.03em; }
+.wordmark__mark { display: grid; grid-template-columns: repeat(2, 8px); gap: 3px; }
+.wordmark__mark i { width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); }
+.bar__nav { margin-inline: auto; }
+.bar__link { color: var(--color-ink); font-size: .9375rem; }
+.bar__link:hover { color: var(--color-accent); }
+.bar__link.is-active { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+.bar__cta { margin-left: 0; }
+.bar__toggle { border-radius: 999px; background: #fff; }
+
+/* ---- footer: a closing call, the big wordmark, four columns */
+.closing { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(80px, 9vw, 128px) 48px; border-top: 1px solid var(--color-rule);
+  background: radial-gradient(70% 60% at 85% 0%, rgb(255 168 92 / .26), transparent 70%), radial-gradient(60% 55% at 5% 15%, rgb(232 80 106 / .16), transparent 70%), var(--color-paper); }
+.closing__cta { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px; }
+.closing__cta h2 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.05; max-width: 16ch; }
+.closing__cta p { margin-top: 12px; color: var(--color-ink-2); font-size: 1.125rem; }
+.closing__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.closing__word { max-width: none; margin: 0 0 clamp(56px, 7vw, 96px); font: 500 clamp(5rem, 17vw, 15rem)/.85 var(--font-display); letter-spacing: -0.06em; color: var(--color-ink); }
+.closing__grid { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 32px; padding-top: 32px; border-top: 1px solid var(--color-rule); }
+.closing__brand p { margin-top: 12px; color: var(--color-muted); font-size: .9375rem; max-width: 34ch; }
+.closing__brand b { display: block; margin-top: 16px; font-weight: 500; color: var(--color-ink); }
+.closing__col h3 { font-size: .875rem; font-weight: 500; letter-spacing: 0; color: var(--color-muted); margin-bottom: 12px; }
+.closing__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.closing__col a { color: var(--color-ink); text-decoration: none; font-size: .9375rem; }
+.closing__col a:hover { color: var(--color-accent); }
+.closing__col a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.closing__legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--color-rule); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .8125rem; color: var(--color-muted); }
+.closing__legal a { color: inherit; }
+@media (max-width: 60rem) { .closing__grid { grid-template-columns: 1fr 1fr; } .closing__brand { grid-column: 1 / -1; } }
+
+/* ---- inner-page hero: big black headline on a soft sunrise */
+.page-hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 0; padding-block: clamp(72px, 8vw, 120px) clamp(48px, 5vw, 72px);
+  background: radial-gradient(55% 80% at 88% 20%, rgb(255 168 92 / .32), transparent 70%), radial-gradient(45% 70% at 65% 100%, rgb(232 80 106 / .22), transparent 70%), radial-gradient(40% 60% at 0% 0%, rgb(255 214 170 / .35), transparent 70%), var(--color-paper); }
+.page-hero h1 { font-weight: 500; letter-spacing: -0.04em; }
+.crumbs a:hover { text-decoration-color: var(--color-accent); }
+
+/* the waitlist form's controls (Astryx): the primary action in the same magenta */
+.astryx-scope { --color-accent: #d0106f; --color-on-accent: #ffffff; }
+.astryx-scope button[type="submit"] { border-radius: 999px; }

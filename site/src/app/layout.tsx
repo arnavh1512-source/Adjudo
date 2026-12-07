@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import '../styles/chrome.css';
+import '../styles/theme-v2.css';
 import { Providers } from './providers';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -37,13 +38,15 @@ const ORG_JSONLD = {
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: site.email.hello }, { '@type': 'ContactPoint', contactType: 'security', email: site.email.security }],
 };
 
-export const viewport: Viewport = { themeColor: '#f6f3f0' };
+export const viewport: Viewport = { themeColor: '#f7f7f5' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/fonts/general-sans-600.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" />
         <style dangerouslySetInnerHTML={{ __html: HALLMARK_STAMP }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

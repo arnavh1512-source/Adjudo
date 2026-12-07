@@ -1,7 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // /v2 is the taste-skill redesign preview: a static page in public/v2, kept out of search (robots.txt + noindex).
-  async rewrites() { return [{ source: '/v2', destination: '/v2/index.html' }]; },
+  // The homepage is a static page in public/v2 (its kit's CSS and scripts sit beside it); / serves it.
+  async rewrites() { return { beforeFiles: [{ source: '/', destination: '/v2/index.html' }] }; },
+  // The old preview address goes to the homepage, so the page has one URL.
+  async redirects() { return [{ source: '/v2', destination: '/', permanent: true }]; },
   experimental: { optimizePackageImports: ['@astryxdesign/core'] },
 };
 export default nextConfig;
