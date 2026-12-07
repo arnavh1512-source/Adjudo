@@ -150,14 +150,24 @@
 .cl__audit { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--u-line); font: 400 13px/18px var(--font-mono); color: var(--u-text-2); }
 .cl__audit b { font-weight: 500; font-family: var(--font-text); color: var(--u-ink); }
 .cl__audit span em { font-style: normal; color: var(--u-muted); }
-@media (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 1fr); } .app > .app__pane--list { display: none; } .app > .app__pane + .app__pane { border-left: 0; } }
+@media (max-width: 1279px) { .cl__word { min-height: 0; } .app.ui { grid-template-columns: minmax(0, 1fr); } .app > .app__pane--list { display: none; } .app > .app__pane + .app__pane { border-left: 0; } }
 @media (max-width: 1023px) { .cl__body { grid-template-columns: minmax(0, 1fr); } .cl__word { border-left: 0; border-top: 1px solid var(--u-line); min-height: 0; } .cl__sum { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cl__sum .act { grid-column: 1 / -1; } .cl__audit { grid-template-columns: auto 1fr; } .cl__audit > :last-child { display: none; } }
 @media (max-width: 639px) { .cl__head .sub, .cl__word .cl-note { display: none; } .cl__cols, .cl-row { grid-template-columns: minmax(0, 1fr) 56px 76px; } .cl__sum div b { font-size: 16px; } .cl__word { min-height: 0; } }
 
+/* ---- the dealt grounds keep the one-screen box and the top-aligned h2 (backgrounds.css gives them a box of their own) */
+#steps, #pricing { --g-screen: calc(var(--h, 1) * 100svh); padding-top: var(--padt); padding-bottom: calc(var(--padb) + var(--bar)); align-content: start; }
+@media (max-width: 639px) { #steps, #pricing { --g-screen: calc(var(--hm, 1) * 100lvh); } }
+@media (min-width: 640px) and (max-width: 1279px) { #steps, #proof { --h: 2 !important; } }
+@media (max-width: 767px) { #accuracy .grid[data-moment] { row-gap: var(--s-6); } }
+@media (max-width: 1023px) { #accuracy .t-label, #accuracy .rows, #copilot .t-lead + p { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) { #pricing .faq__item--more { display: none; } }
+@media (max-width: 1279px) { #pricing .faq > .faq__item { padding-block: var(--s-4); } #stack .rows > li { padding-block: var(--s-3); grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 640px) and (max-width: 1279px) { #steps .panel, #proof .panel { --p-h: 340px; } }
 /* ---- steps: three small pictures, one height; a checked line stays readable */
-#steps .ui-check.is-done .ui-check__label { text-decoration: none; color: var(--u-ink); opacity: 1; }
+#steps .ui-check.is-done .ui-check__label { color: var(--u-ink); }
+#steps .ui-check.is-done .ui-check__label::after { display: none; }
 #steps .panel { --p-h: 300px; }
-@media (max-width: 639px) { #steps .panel { --p-h: 190px; } #steps .stage { --fade-h: 40px; } }
+@media (max-width: 639px) { #steps .panel { --p-h: 300px; } #steps .stage { --fade-h: 40px; } }
 
 /* ---- the Copilot frame */
 .cp { position: absolute; inset: 0; }
@@ -194,15 +204,19 @@
 .pf__rows div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--u-line); font-size: 13px; }
 .pf__rows div span:first-child { color: var(--u-muted); }
 .pf__meter { height: 10px; background: var(--u-accent); }
-@media (max-width: 639px) { #proof .panel { --p-h: 200px; } }
+@media (max-width: 639px) { #proof .panel { --p-h: 280px; } #stack .frame.frame--lit { min-height: 760px; } #stack .rows > li { padding-block: var(--s-5); } #pricing .faq > .faq__item { padding-block: var(--s-6); } #pricing .grid > .span-5 { margin-bottom: var(--s-7); } }
 
 /* ---- the stack: connect and deploy */
 #stack .rows__name { font-weight: 500; }
-#stack .dgwrap { min-height: 540px; }
-@media (max-width: 639px) { #stack .dgwrap { min-height: 300px; } }
+#stack .frame { min-height: 520px; }
+@media (max-width: 1023px) { #stack .frame { min-height: 380px; } }
 
+/* ---- the hero's button takes the page's one button height; the collage's ground rests still (no second pause disc) */
+.hero--triptych .hero__cta .btn { height: var(--btn-h, 44px); font-size: var(--t-body); }
+.ly-collage .pc-ground > .loop-pause { display: none; }
 /* ---- the close: the name across the wrap */
-.close__word { font-size: clamp(56px, 18.5vw, 280px); }
+.close__word { line-height: 1; overflow: visible; margin-bottom: var(--s-3); }
+.close__word { font-size: clamp(56px, 12.5vw, 190px); }
 @media (max-width: 639px) { .close__word { font-size: clamp(56px, 19vw, 96px); } }
 .closing__cta .section-head--split > div { max-width: none; }
 /* ---- accuracy */
@@ -303,13 +317,13 @@
   <section class="section" id="console" aria-labelledby="console-h" style="--h: 1">
     <div class="wrap">
       <div class="grid grid--top">
-        <div class="span-5"><h2 id="console-h">Every deduction cites its clause</h2></div>
+        <div class="span-5"><h2 id="console-h">Every claim deduction cites its clause</h2></div>
         <div class="span-6 start-7 stack-4">
-          <p class="t-lead">The reviewer console puts the claim queue beside the open decision. Select a deduction to read the policy wording behind it, then approve or query.</p>
+          <p class="t-lead">The reviewer console puts the queue beside the open decision. Select a deduction to read its policy wording, then approve or query.</p>
           <p><a class="link" href="mailto:hello@adjudoai.com?subject=Sample%20claim">Send a sample claim</a></p>
         </div>
       </div>
-      <div class="ui app fill" role="group" aria-label="Reviewer console: claim 100247 from a sample hospital in Pune, with its bill lines, cited clauses and signed audit row">
+      <div class="ui ui-app app fill" role="group" aria-label="Reviewer console: claim 100247 from a sample hospital in Pune, with its bill lines, cited clauses and signed audit row">
         <div class="app__pane app__pane--list" aria-hidden="true">
           <div class="q__bar">Queue<span>5 claims</span></div>
           <ul class="q__list">
@@ -351,12 +365,12 @@
     </div>
   </section>
 
-  <section class="section bg-band bg-tint" id="steps" aria-labelledby="steps-h" style="--h: 1">
+  <section class="section bg-band bg-tint" id="steps" aria-labelledby="steps-h" style="--h: 1; --hm: 2">
     <div class="wrap">
       <div class="section-head"><h2 id="steps-h">Three steps from bill to signed decision</h2></div>
       <div class="grid">
         <article class="card card--row card--open span-4">
-          <h3>Drop the policy and the bill</h3>
+          <h3>Drop in the claim documents</h3>
           <p>Policy, hospital bill, discharge summary and pre-auth letter, as PDFs or photos.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:36px;--ay-sm:16px" data-ui-loop>
@@ -373,7 +387,7 @@
           </div>
         </article>
         <article class="card card--row card--open span-4">
-          <h3>Walk the bill line by line</h3>
+          <h3>Walk the claim line by line</h3>
           <p>The engine applies each policy rule in turn. The same claim gives the same number.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:36px;--ay-sm:16px">
@@ -391,13 +405,13 @@
           </div>
         </article>
         <article class="card card--row card--open span-4">
-          <h3>Send a signed decision</h3>
+          <h3>Send a signed claim decision</h3>
           <p>Approve, query or deny, with the cited clauses and a tamper-evident audit row.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:36px;--ay-sm:16px">
               <div class="ui ui-notify" data-ui="notify">
                 <ul class="ui-notify__list" data-notify-list>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Claim 100247 approved<time>now</time></span><span class="ui-note__body">₹1,12,700 after three cited deductions</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Open</span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Claim 100247 approved<time>now</time></span><span class="ui-note__body">₹1,12,700 after 3 deductions</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Open</span></li>
                   <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5 3.5 4.5v3.4c0 2.6 1.9 4.6 4.5 5.6 2.6-1 4.5-3 4.5-5.6V4.5z"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Audit row signed<time>now</time></span><span class="ui-note__body">Row hash 814e…a26f</span></span></li>
                   <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Decision sent to portal<time>1m</time></span><span class="ui-note__body">Review and submit, no re-keying</span></span></li>
                 </ul>
@@ -471,30 +485,26 @@
     </div>
   </section>
 
-  <section class="section ground-surface" id="stack" aria-labelledby="stack-h" style="--h: 1" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+  <section class="section ground-surface" id="stack" aria-labelledby="stack-h" style="--h: 1; --hm: 2" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-5">
-          <h2 id="stack-h">Fits your stack, cloud and audit rules</h2>
+          <h2 id="stack-h">Fits your claims stack and your cloud</h2>
           <ul class="rows">
             <li><span class="rows__name">Connects to</span><span class="rows__value">IHX, Medi Assist, Vidal, TPA back-offices</span></li>
             <li><span class="rows__name">Speaks</span><span class="rows__value">HL7/FHIR, API or SFTP</span></li>
             <li><span class="rows__name">Runs on</span><span class="rows__value">AWS ap-south-1, India</span></li>
             <li><span class="rows__name">Or inside</span><span class="rows__value">your VPC, or air-gapped on one GPU appliance</span></li>
-            <li><span class="rows__name">IRDAI</span><span class="rows__value">Audit-grade, 8-year retention</span></li>
-            <li><span class="rows__name">DPDP Act</span><span class="rows__value">Aligned, India data residency</span></li>
-            <li><span class="rows__name">NABH</span><span class="rows__value">Aware, patient-data access gated and logged</span></li>
-            <li><span class="rows__name">ISO 27001</span><span class="rows__value">In progress, expected 2027</span></li>
           </ul>
         </div>
-        <div class="span-6 start-7 dgwrap">
+        <div class="frame frame--lit span-6 start-7">
           <div class="dg" data-diagram><script type="application/json">{"layout":"hub","alt":"adjudoai connects to IHX, Medi Assist, Vidal, TPA back-offices, HL7/FHIR and API or SFTP feeds.","center":{"label":"adjudoai","icon":"ui:shield-check"},"spokes":[{"label":"IHX","icon":"ui:plug"},{"label":"Medi Assist","icon":"ui:plug"},{"label":"Vidal","icon":"ui:plug"},{"label":"TPA back-office","icon":"ui:building-2"},{"label":"HL7/FHIR","icon":"ui:file-json"},{"label":"API or SFTP","icon":"ui:server"}]}</script></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="proof" aria-labelledby="proof-h" style="--h: 1">
+  <section class="section" id="proof" aria-labelledby="proof-h" style="--h: 1; --hm: 2">
     <div class="wrap">
       <div class="section-head"><h2 id="proof-h">In production with payers and TPAs</h2></div>
       <div class="grid">
@@ -533,20 +543,21 @@
     </div>
   </section>
 
-  <section class="section bg-dusk" id="pricing" aria-labelledby="pricing-h" style="--h: 1">
+  <section class="section bg-dusk" id="pricing" aria-labelledby="pricing-h" style="--h: 1; --hm: 2">
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5 stack-5">
           <h2 id="pricing-h">Priced per claim, not per seat</h2>
-          <p class="t-lead">Every engagement starts with a paid pilot of 30 to 60 days: one line of business, shadow mode for the first 1 to 2 weeks, then assist or auto.</p>
+          <p class="t-lead">Every engagement starts with a paid pilot of 30 to 60 days on one line of business.</p>
           <p><a class="link" href="/pricing">See pricing</a></p>
         </div>
         <div class="span-6 start-7">
           <div class="faq">
-            <div class="faq__item"><h3>Is it IRDAI compliant?</h3><p>It meets IRDAI's audit-trail expectations: an append-only ledger kept 8 years, each decision signed, hash-chained and traceable to its model version. ISO 27001 certification is in progress for 2027.</p></div>
-            <div class="faq__item"><h3>Can we run it inside our own network?</h3><p>Yes. Use a single-tenant VPC, or air-gap it on one GPU appliance. The cloud option is AWS ap-south-1 in India.</p></div>
-            <div class="faq__item"><h3>What happens when the engine is unsure?</h3><p>Each decision carries a confidence score. Below your threshold, the claim goes to a reviewer with the reasoning and cited clauses already loaded.</p></div>
-            <div class="faq__item"><h3>Do you train on our claims?</h3><p>No, not by default. A custom fine-tune is opt-in, runs in your tenant on your data only, and the weights are yours.</p></div>
+            <div class="faq__item"><h3>Which standards does the claims engine meet?</h3><p>IRDAI audit-grade, with an append-only ledger kept 8 years. DPDP Act aligned, with India data residency. NABH-aware. ISO 27001 is in progress for 2027.</p></div>
+            <div class="faq__item"><h3>Can we run adjudoai inside our own network?</h3><p>Yes. Use a single-tenant VPC, or air-gap it on one GPU appliance.</p></div>
+            <div class="faq__item"><h3>What happens when adjudoai is unsure of a claim?</h3><p>Each decision carries a confidence score. Below your threshold, a reviewer gets the claim with its reasoning and cited clauses loaded.</p></div>
+            <div class="faq__item faq__item--more"><h3>What does a paid pilot cover?</h3><p>One line of business: pre-auth, final bill or reimbursement. Shadow mode runs for the first 1 to 2 weeks, then assist or auto mode.</p></div>
+            <div class="faq__item"><h3>Do you train on our claims?</h3><p>No, not by default. A custom fine-tune is opt-in and runs in your tenant, and the weights are yours.</p></div>
           </div>
         </div>
       </div>
@@ -577,6 +588,7 @@
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 adjudoai &nbsp; <a href="/legal/privacy">Privacy</a></span>
+        <span class="credits">Product names and logos are trademarks of their owners</span>
         <div class="socials"></div>
       </div>
     </div>
