@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "AI health-claims adjudication for India's insurers, TPAs and hospital networks",
+ "primary": "Join the waitlist",
+ "rounds": 3,
+ "start": "2026-12-07T09:12:45.221Z",
+ "by": "gate.mjs --start"
+}
