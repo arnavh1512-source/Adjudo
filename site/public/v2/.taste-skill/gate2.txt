@@ -1,4 +1,0 @@
-gate: checking index.html (software); this takes a few minutes on a CPU Chrome
-gate: no open FAIL
-  30 WARN (not blocking), first: flush section#stack > div.mo-lc__stage > div.m; cut-text p.t-stat.mo-cr > span.mo-cr__col:nth-of-; cut-text p.t-stat.mo-cr > span.mo-cr__col > span.; scroll-reveal div.wrap > div.grid.grid--top > div.span; scroll-reveal div.wrap > div.grid.grid--top > div.fram
-GATE: PASS

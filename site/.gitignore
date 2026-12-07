@@ -7,3 +7,7 @@ next-env.d.ts
 .hallmark/before
 site/.hallmark/shots
 site/.hallmark/before
+
+# taste-skill working files: check reports, Chrome profiles (symlinks break Vercel builds), screenshots
+public/v2/.taste-skill/
+public/v2/shots/
